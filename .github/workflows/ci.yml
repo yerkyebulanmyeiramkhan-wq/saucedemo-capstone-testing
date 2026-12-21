@@ -19,7 +19,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
       - name: Install dependencies
         run: |
@@ -29,5 +29,5 @@ jobs:
       - name: Install Playwright browsers
         run: python -m playwright install --with-deps chromium
 
-      - name: Run pytest
-        run: python -m pytest -v
+      - name: Run automated tests
+        run: python -m pytest -v --cov=calculator --cov-branch --cov-report=term-missing --cov-fail-under=80
